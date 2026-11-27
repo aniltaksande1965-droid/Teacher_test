@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Trained Graduate Teacher (TGT) Job Skill Test — 10 multiple-choice questions with timer, scoring, feedback and review.">
+<meta name="theme-color" content="#173b63">
+<title>TGT Job Skill Test | 10 MCQs</title>
+<style>
+:root{--navy:#173b63;--blue:#2463a6;--ink:#1d2939;--muted:#667085;--line:#e4e7ec;--bg:#f3f6fa;--white:#fff;--green:#16834a;--red:#c0392b;--gold:#f4b740}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(120deg,#123456,#2463a6);color:white;padding:30px 18px 26px;text-align:center}
+header h1{margin:0;font-size:clamp(1.5rem,4vw,2.2rem);letter-spacing:.2px}header p{margin:7px auto 0;max-width:760px;color:#e4eef9}
+main{width:min(920px,calc(100% - 28px));margin:24px auto 50px}
+.panel,.question-card,.result-card{background:var(--white);border:1px solid var(--line);border-radius:16px;box-shadow:0 5px 20px rgba(16,24,40,.05)}
+.panel{padding:20px;margin-bottom:18px}.intro-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:16px}
+.stat{background:#f5f8fc;border-radius:10px;padding:11px 13px}.stat b{display:block;color:var(--navy);font-size:1.05rem}.stat span{font-size:.82rem;color:var(--muted)}
+.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}
+button{border:0;border-radius:9px;padding:11px 17px;font:600 .95rem inherit;cursor:pointer;transition:.15s}
+button:focus-visible,input:focus-visible{outline:3px solid #8fc4ff;outline-offset:2px}
+.primary{background:var(--blue);color:#fff}.primary:hover{background:#174d87}.secondary{background:#eaf0f7;color:var(--navy)}.danger{background:#fff0ef;color:#a52d24}
+button:disabled{opacity:.45;cursor:not-allowed}
+.status{margin-left:auto;display:flex;gap:16px;align-items:center;font-weight:650;color:var(--navy)}
+.progress-wrap{height:9px;background:#e9eef5;border-radius:20px;overflow:hidden;margin-top:16px}.progress{height:100%;width:0;background:var(--gold);transition:width .2s}
+.question-card{padding:22px;margin:16px 0}.qtop{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:.88rem;font-weight:650}
+.question-card h2{font-size:1.12rem;margin:10px 0 16px;line-height:1.45}
+.options{display:grid;gap:10px}.option{display:flex;gap:11px;align-items:flex-start;padding:12px 13px;border:1px solid var(--line);border-radius:10px;cursor:pointer;background:#fff}
+.option:hover{border-color:#8ab4e2;background:#f8fbff}.option input{margin-top:5px;accent-color:var(--blue);transform:scale(1.12)}.option.selected{border-color:var(--blue);background:#eef5fd}
+.nav{display:flex;justify-content:space-between;gap:10px;margin:16px 0}.nav button{min-width:112px}
+.question-map{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.qjump{width:38px;height:38px;padding:0;border:1px solid var(--line);background:white;color:var(--ink);border-radius:9px}.qjump.answered{background:#e9f5ee;border-color:#9bd0ae;color:#12653a}.qjump.current{outline:2px solid var(--blue);outline-offset:1px}
+.note{font-size:.9rem;color:var(--muted)}.hidden{display:none!important}
+.result-card{padding:24px;margin-top:20px}.score{font-size:2.5rem;font-weight:800;color:var(--navy);line-height:1.2}.result-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:18px 0}
+.result-stat{background:#f5f8fc;padding:13px;border-radius:10px}.result-stat strong{display:block;font-size:1.35rem;color:var(--navy)}
+.review-item{padding:16px 0;border-top:1px solid var(--line)}.review-item h3{font-size:1rem;margin:0 0 9px}.correct{color:var(--green);font-weight:700}.incorrect{color:var(--red);font-weight:700}.explanation{margin:8px 0 0;color:#475467;font-size:.93rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
+@media(max-width:560px){.status{width:100%;margin-left:0;justify-content:space-between}.question-card{padding:17px}.panel{padding:16px}.nav button{min-width:0;flex:1}}
+@media print{header{background:#fff;color:#111;padding:10px}header p{color:#333}body{background:#fff}.panel,.question-card,.nav,footer,.controls{display:none!important}main{width:100%;margin:0}.result-card{box-shadow:none;border:0}.review-item{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Trained Graduate Teacher (TGT)</h1>
+  <p>Job Skill Test · Teaching aptitude, pedagogy, classroom practice and professional skills</p>
+</header>
+<main>
+  <section class="panel" id="instructions">
+    <h2 style="margin:0 0 6px">Assessment instructions</h2>
+    <p style="margin:0">Choose the best answer for each question. There are 10 MCQs. Your result and explanations will appear after you submit the test.</p>
+    <div class="intro-grid">
+      <div class="stat"><b>10 Questions</b><span>Multiple choice</span></div>
+      <div class="stat"><b>15 Minutes</b><span>Countdown timer</span></div>
+      <div class="stat"><b>10 Marks</b><span>1 mark per correct answer</span></div>
+      <div class="stat"><b>No Negative Marking</b><span>Unanswered items score zero</span></div>
+    </div>
+    <div class="controls">
+      <button class="primary" id="startBtn">Start Test</button>
+      <span class="note">The timer begins when you start.</span>
+    </div>
+  </section>
+
+  <section id="testArea" class="hidden">
+    <div class="panel">
+      <div class="status"><span id="progressText">Question 1 of 10</span><span>Time left: <time id="timer">15:00</time></span></div>
+      <div class="progress-wrap" aria-label="Test progress"><div class="progress" id="progressBar"></div></div>
+      <div class="question-map" id="questionMap" aria-label="Jump to question"></div>
+    </div>
+    <article class="question-card" id="questionCard">
+      <div class="qtop"><span id="qNumber">QUESTION 1</span><span>1 mark</span></div>
+      <h2 id="qText"></h2>
+      <div class="options" id="options"></div>
+    </article>
+    <div class="nav">
+      <button class="secondary" id="prevBtn">← Previous</button>
+      <button class="secondary" id="nextBtn">Next →</button>
+      <button class="primary" id="submitBtn">Submit Test</button>
+    </div>
+    <p class="note">You can move between questions using the buttons above or the numbered question navigator.</p>
+  </section>
+
+  <section id="resultArea" class="result-card hidden" aria-live="polite">
+    <h2 style="margin-top:0">Your test result</h2>
+    <div class="score" id="scoreText">0 / 10</div>
+    <p id="feedbackText"></p>
+    <div class="result-grid">
+      <div class="result-stat"><strong id="correctCount">0</strong>Correct</div>
+      <div class="result-stat"><strong id="wrongCount">0</strong>Incorrect</div>
+      <div class="result-stat"><strong id="unansweredCount">0</strong>Unanswered</div>
+      <div class="result-stat"><strong id="percentText">0%</strong>Percentage</div>
+    </div>
+    <div class="controls">
+      <button class="primary" id="restartBtn">Retake Test</button>
+      <button class="secondary" id="printBtn">Print Result</button>
+    </div>
+    <h2 style="margin:25px 0 0">Answer review and explanations</h2>
+    <div id="review"></div>
+  </section>
+</main>
+<footer>Practice assessment for TGT recruitment preparation · Runs locally in your browser · No data is uploaded</footer>
+<script>
+"use strict";
+const QUESTIONS = [
+ {q:"A teacher wants to check what learners already know before beginning a new unit. Which assessment is most appropriate?",o:["Summative assessment","Diagnostic assessment","Placement examination at the end","Annual examination"],a:1,e:"Diagnostic assessment identifies learners’ prior knowledge, misconceptions and learning needs before instruction."},
+ {q:"Which approach best reflects a learner-centred classroom?",o:["The teacher speaks throughout the lesson","All learners complete identical tasks at the same pace","Learners investigate a problem and discuss possible solutions","Learners memorise the textbook without discussion"],a:2,e:"Learner-centred teaching actively involves students in inquiry, discussion, problem-solving and constructing understanding."},
+ {q:"A student repeatedly makes errors while solving a mathematics problem. What should the teacher do first?",o:["Punish the student for carelessness","Identify the specific misconception and provide support","Ask the student to stop attempting the problem","Ignore the errors and continue the lesson"],a:1,e:"The teacher should diagnose the source of the error and use targeted feedback or scaffolding to address it."},
+ {q:"Which practice is most effective for supporting students with different learning needs in an inclusive classroom?",o:["Use one teaching method for every learner","Separate struggling learners from all class activities","Provide varied ways to access content and demonstrate learning","Reduce expectations for every learner"],a:2,e:"Inclusive teaching removes barriers through flexible materials, teaching strategies and ways for students to show learning."},
+ {q:"The main purpose of formative assessment is to:",o:["Rank students at the end of the year","Provide ongoing evidence to improve teaching and learning","Award certificates","Replace classroom instruction"],a:1,e:"Formative assessment gives timely evidence during learning so teachers and students can adjust next steps."},
+ {q:"A lesson objective states: 'Students will compare two types of ecosystems and justify which is more resilient.' Which skill is most directly assessed?",o:["Recall","Copying","Analysis and evaluation","Handwriting speed"],a:2,e:"Comparing and justifying require learners to analyse information and make an evidence-based judgement."},
+ {q:"A student is frequently disruptive during group work. Which response is most constructive?",o:["Establish clear expectations and discuss the behaviour privately","Immediately remove the student from every group activity","Shout at the student in front of the class","Ignore the behaviour in all circumstances"],a:0,e:"Clear routines, respectful private conversations and consistent positive behaviour support are more constructive than humiliation or exclusion."},
+ {q:"Which question best promotes higher-order thinking?",o:["What is the definition given in the first paragraph?","In which year did the event occur?","Can you design an alternative solution and defend your choice?","How many headings are on the page?"],a:2,e:"Designing an alternative and defending it requires creation, reasoning and evaluation."},
+ {q:"What is the most appropriate use of educational technology in a TGT classroom?",o:["Use digital tools even when they do not support the lesson","Replace all teacher-student interaction with videos","Select technology that supports the learning objective and learner access","Assess learning only by screen time"],a:2,e:"Technology should be purposefully selected to improve access, engagement, practice, feedback or understanding."},
+ {q:"A teacher notices that many students did not understand a concept after a lesson. What is the best next step?",o:["Continue to the next topic without review","Reflect on the evidence, reteach using another strategy and check understanding again","Blame students for not listening","Give the same explanation louder"],a:1,e:"Responsive teaching uses assessment evidence to adapt instruction, provide another explanation or activity, and reassess learning."}
+];
+let current=0, answers=Array(QUESTIONS.length).fill(null), seconds=900, timerId=null, submitted=false;
+const $=id=>document.getElementById(id);
+function render(){
+ const item=QUESTIONS[current];
+ $("progressText").textContent=`Question ${current+1} of ${QUESTIONS.length}`;
+ $("qNumber").textContent=`QUESTION ${current+1}`;
+ $("qText").textContent=item.q;
+ $("options").innerHTML="";
+ item.o.forEach((option,i)=>{
+   const label=document.createElement("label"); label.className="option"+(answers[current]===i?" selected":"");
+   const radio=document.createElement("input"); radio.type="radio"; radio.name="answer"; radio.value=i; radio.checked=answers[current]===i;
+   radio.addEventListener("change",()=>{answers[current]=i;render();});
+   const span=document.createElement("span"); span.textContent=String.fromCharCode(65+i)+". "+option;
+   label.append(radio,span); $("options").append(label);
+ });
+ $("prevBtn").disabled=current===0;
+ $("nextBtn").disabled=current===QUESTIONS.length-1;
+ $("progressBar").style.width=(answers.filter(a=>a!==null).length/QUESTIONS.length*100)+"%";
+ $("questionMap").innerHTML="";
+ QUESTIONS.forEach((_,i)=>{const b=document.createElement("button");b.className="qjump"+(answers[i]!==null?" answered":"")+(i===current?" current":"");b.textContent=i+1;b.setAttribute("aria-label",`Go to question ${i+1}`);b.addEventListener("click",()=>{current=i;render();});$("questionMap").append(b);});
+}
+function updateTimer(){
+ const m=Math.floor(seconds/60),s=seconds%60;
+ $("timer").textContent=`${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
+ if(seconds<=60)$("timer").style.color="#c0392b";
+ if(seconds<=0){submitTest(true);return;}
+ seconds--;
+}
+function startTest(){
+ $("instructions").classList.add("hidden");$("testArea").classList.remove("hidden");
+ render();updateTimer();timerId=setInterval(updateTimer,1000);
+}
+function submitTest(auto=false){
+ if(submitted)return;
+ if(!auto){const unanswered=answers.filter(a=>a===null).length;if(!confirm(`Submit your test now? ${unanswered} question(s) are unanswered.`))return;}
+ submitted=true;clearInterval(timerId);$("testArea").classList.add("hidden");$("resultArea").classList.remove("hidden");
+ let correct=0;QUESTIONS.forEach((q,i)=>{if(answers[i]===q.a)correct++;});
+ const wrong=answers.filter((a,i)=>a!==null&&a!==QUESTIONS[i].a).length,unanswered=answers.filter(a=>a===null).length,percent=correct*10;
+ $("scoreText").textContent=`${correct} / 10`; $("correctCount").textContent=correct;$("wrongCount").textContent=wrong;$("unansweredCount").textContent=unanswered;$("percentText").textContent=percent+"%";
+ $("feedbackText").textContent=auto?"Time is up. Your test was submitted automatically.":(correct>=8?"Excellent work! You demonstrated strong understanding of teaching skills.":correct>=6?"Good effort. Review the explanations to strengthen your practice.":"Keep practising. Use the explanations to identify areas for improvement.");
+ $("review").innerHTML="";
+ QUESTIONS.forEach((q,i)=>{
+  const div=document.createElement("div");div.className="review-item";
+  const h=document.createElement("h3");h.textContent=`${i+1}. ${q.q}`;
+  const your=document.createElement("p");your.className=answers[i]===q.a?"correct":"incorrect";
+  your.textContent="Your answer: "+(answers[i]===null?"Not answered":String.fromCharCode(65+answers[i])+". "+q.o[answers[i]]);
+  const right=document.createElement("p");right.className="correct";right.textContent="Correct answer: "+String.fromCharCode(65+q.a)+". "+q.o[q.a];
+  const exp=document.createElement("p");exp.className="explanation";exp.textContent="Explanation: "+q.e;
+  div.append(h,your,right,exp);$("review").append(div);
+ });
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function restart(){current=0;answers=Array(QUESTIONS.length).fill(null);seconds=900;submitted=false;clearInterval(timerId);$("timer").style.color="";$("resultArea").classList.add("hidden");$("instructions").classList.remove("hidden");$("testArea").classList.add("hidden");}
+$("startBtn").addEventListener("click",startTest);
+$("prevBtn").addEventListener("click",()=>{if(current>0){current--;render();}});
+$("nextBtn").addEventListener("click",()=>{if(current<QUESTIONS.length-1){current++;render();}});
+$("submitBtn").addEventListener("click",()=>submitTest(false));
+$("restartBtn").addEventListener("click",restart);
+$("printBtn").addEventListener("click",()=>window.print());
+</script>
+</body>
+</html>
